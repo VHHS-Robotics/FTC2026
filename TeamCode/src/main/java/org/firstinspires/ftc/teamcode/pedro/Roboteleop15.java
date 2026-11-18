@@ -72,13 +72,13 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.robotcore.external.JavaUtil;
 import org.firstinspires.ftc.teamcode.Turret;
 @TeleOp(name="Basic: Linear OpMode", group="TeleOp")
-@Disabled
+
 public class Roboteleop15 extends LinearOpMode {
 
     // Declare OpMode members.
     private final ElapsedTime runtime = new ElapsedTime();
     private DcMotor leftDrive;
-    private DcMotor turretMotor;
+    private DcMotor rotateMotor;
     private DcMotor rightDrive;
     private DcMotor flywheel;
     private DcMotor intake;
@@ -94,8 +94,8 @@ public class Roboteleop15 extends LinearOpMode {
         rightDrive = hardwareMap.get(DcMotor.class, "right_drive");
         flywheel = hardwareMap.get(DcMotor.class, "launcher");
         intake = hardwareMap.get(DcMotor.class, "in");
-        turretMotor = hardwareMap.get(DcMotor.class, "turret_motor");
-        turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        rotateMotor = hardwareMap.get(DcMotor.class, "turret_motor");
+        rotateMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         // To drive forward, most robots need the motor on one side to be reversed, because the axles point in opposite directions.
         // Pushing the left stick forward MUST make robot go forward. So adjust these two lines based on your first test drive.
@@ -139,7 +139,7 @@ public class Roboteleop15 extends LinearOpMode {
             double flywheelPower;
             double intakePower;
             double rollerPower;
-            if (hue == Double.parseDouble("yellow")) {
+            if(hue.equals("yellow")) {
                 //set
             }
             // Choose to drive using either Tank Mode, or POV Mode
@@ -172,11 +172,11 @@ public class Roboteleop15 extends LinearOpMode {
             }
             //Turret rotation
             if (gamepad1.dpad_left){ //if left then go left ⬅️
-                turretMotor.setPower(1);
+                rotateMotor.setPower(1);
             }else if (gamepad1.dpad_right){ //else if right go right ➡️
-                turretMotor.setPower(-1);
+                rotateMotor.setPower(-1);
             }else { //else, not left or right, do nothing and set 0 😃
-                turretMotor.setPower(0);
+                rotateMotor.setPower(0);
             }
             // Tank Mode uses one stick to control each wheel.
             // - This requires no math, but it is hard to drive forward slowly and keep straight.
