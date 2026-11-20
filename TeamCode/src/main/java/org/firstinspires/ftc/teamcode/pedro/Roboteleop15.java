@@ -200,6 +200,14 @@ public class Roboteleop15 extends LinearOpMode {
             telemetry.addData("Status", "Run Time: " + runtime.toString());
             telemetry.addData("Motors", "left (%.2f), right (%.2f)", leftPower, rightPower);
             telemetry.update();
+            boolean on = false;
+            if(gamepad1.bWasPressed()){
+                on = true;
+            }
+            if(on){
+
+            }
+
         }
     }
 }
