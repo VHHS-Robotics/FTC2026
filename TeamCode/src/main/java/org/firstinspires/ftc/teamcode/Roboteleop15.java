@@ -67,7 +67,7 @@ public class Roboteleop15 extends LinearOpMode {
     private final ElapsedTime runtime = new ElapsedTime();
     private DcMotor leftDrive;
     private DcMotor rightDrive;
-    private DcMotor flywheel;
+  //  private DcMotor flywheel;
     private DcMotor intake;
 //    private NormalizedRGBA colors;
 //    private DcMotor turretMotor; //Motor that turns the turret
@@ -85,7 +85,7 @@ public class Roboteleop15 extends LinearOpMode {
         // step (using the FTC Robot Controller app on the phone).
         leftDrive = hardwareMap.get(DcMotor.class, "left_drive");
         rightDrive = hardwareMap.get(DcMotor.class, "right_drive");
-        flywheel = hardwareMap.get(DcMotor.class, "launcher");
+        //flywheel = hardwareMap.get(DcMotor.class, "launcher");
         intake = hardwareMap.get(DcMotor.class, "intake");
         rollers  = hardwareMap.get(DcMotor.class,"rollers");
 
@@ -95,7 +95,7 @@ public class Roboteleop15 extends LinearOpMode {
         // Note: The settings here assume direct drive on left and right wheels.  Gear Reduction or 90 Deg drives may require direction flips
         leftDrive.setDirection(DcMotor.Direction.REVERSE);
         rightDrive.setDirection(DcMotor.Direction.FORWARD);
-        flywheel.setDirection(DcMotor.Direction.FORWARD);
+      //  flywheel.setDirection(DcMotor.Direction.FORWARD);
         intake.setDirection(DcMotor.Direction.FORWARD);
         rollers.setDirection(DcMotor.Direction.FORWARD);
 //         clicker.setDirection(Servo.Direction.FORWARD);
@@ -139,8 +139,8 @@ public class Roboteleop15 extends LinearOpMode {
             // Set up a variable for each drive wheel to save power level for telemetry
             double leftPower;
             double rightPower;
-            double flywheelPower;
-            double intakePower;
+           //double flywheelPower;
+           double intakePower;
             double rollerPower;
 //            if (color.equals( "Red") || color.equals( "Blue")) {
 //                //Set clicker power to 1 for untell not seeing red/blue.
@@ -158,7 +158,7 @@ public class Roboteleop15 extends LinearOpMode {
             double turn = gamepad1.right_stick_x;
             leftPower = Range.clip(drive + turn, -1.0, 1.0);
             rightPower = Range.clip(drive - turn, -1.0, 1.0);
-            flywheelPower = gamepad1.right_trigger;
+          //  flywheelPower = gamepad1.right_trigger;
             intakePower = 5.0;
             rollerPower = 5.0;
 
@@ -190,7 +190,7 @@ public class Roboteleop15 extends LinearOpMode {
             leftDrive.setPower(leftPower);
             rightDrive.setPower(rightPower);
             // Fly wheel
-            flywheel.setPower(flywheelPower);
+           // flywheel.setPower(flywheelPower);
             // Show the elapsed game time and wheel power.
             telemetry.addData("Status", "Run Time: " + runtime.toString());
             telemetry.addData("Motors", "left (%.2f), right (%.2f)", leftPower, rightPower);
