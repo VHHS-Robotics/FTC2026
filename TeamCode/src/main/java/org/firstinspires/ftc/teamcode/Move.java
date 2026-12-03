@@ -1,12 +1,12 @@
 package org.firstinspires.ftc.teamcode;
 
-import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
 
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
@@ -15,24 +15,32 @@ import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
-
-@Autonomous(name = "The_Blue_Code", group = "Autonomous")
-public class The_Blue_Code extends LinearOpMode {
+//i just learned this stuff so do your own research and fix any errors
+@Autonomous(name = "move", group = "Autonomous")
+public class Move extends LinearOpMode {
 
     private Follower follower;
-
+    private DcMotor flywheel;
+    //put motors inbetween here
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(87.9569, 129.9768, 90);
-    private final Pose path1 = poseFactory.of(88, 108, -89.8877);
+    private final Pose start = poseFactory.of(87.9569, 130, -90);
+    private final Pose shootAfterThis = poseFactory.of(88, 108, -90);
 
     //??? setPowerTo(5)
     // Autonomous routine
+    //find the public command and put your code in using instant
     public Command autoRoutine() {
         return sequential(
-                follow(follower, path1())
+
+                follow(follower, shootAfterThis()),
+                instant(() -> flywheel.setPower(1800))
+                //put second path here
+
+
         );
     }
 
@@ -42,6 +50,9 @@ public class The_Blue_Code extends LinearOpMode {
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
         follower.update();
+        //slap down your hardware map here
+        flywheel = hardwareMap.get(DcMotorEx.class, "flywheel");
+        flywheel.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
 
         waitForStart();
         schedule(autoRoutine());
@@ -63,7 +74,7 @@ public class The_Blue_Code extends LinearOpMode {
         }
     }
 
-    public Path path1() {
-        return Paths.line(start, path1).tangent();
+    public Path shootAfterThis() {
+        return Paths.line(start, shootAfterThis).tangent();
     }
 }
