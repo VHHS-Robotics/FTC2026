@@ -1,3 +1,4 @@
+
 package org.firstinspires.ftc.teamcode.pedro;
 /* Copyright (c) 2017 FIRST. All rights reserved.
  *
@@ -79,7 +80,6 @@ public class Roboteleop15 extends LinearOpMode {
     // Declare OpMode members.
     private final ElapsedTime runtime = new ElapsedTime();
     private DcMotor leftDrive;
-    private DcMotor rotateMotor;
     private DcMotor rightDrive;
     private DcMotor flywheel;
     private DcMotor intake;
@@ -186,6 +186,7 @@ public class Roboteleop15 extends LinearOpMode {
             if (gamepad1.leftBumperWasReleased()) {
                 intake.setPower(0);
             }
+
             // Tank Mode uses one stick to control each wheel.
             // - This requires no math, but it is hard to drive forward slowly and keep straight.
             // leftPower  = -gamepad1.left_stick_y ;
@@ -200,14 +201,6 @@ public class Roboteleop15 extends LinearOpMode {
             telemetry.addData("Status", "Run Time: " + runtime.toString());
             telemetry.addData("Motors", "left (%.2f), right (%.2f)", leftPower, rightPower);
             telemetry.update();
-            boolean on = false;
-            if(gamepad1.bWasPressed()){
-                on = true;
-            }
-            if(on){
-
-            }
-
         }
     }
 }
