@@ -84,7 +84,9 @@ public class Roboteleop15 extends LinearOpMode {
     private DcMotor flywheel;
     private DcMotor intake;
     private NormalizedRGBA colors;
-    private DcMotor turretMotor; //Motor that turns the turret
+
+    private DcMotor roller;
+    //private DcMotor turretMotor; //Motor that turns the turret
     private Servo clicker;
 
     @Override
@@ -99,6 +101,7 @@ public class Roboteleop15 extends LinearOpMode {
         rightDrive = hardwareMap.get(DcMotor.class, "right_drive");
         flywheel = hardwareMap.get(DcMotor.class, "launcher");
         intake = hardwareMap.get(DcMotor.class, "in");
+        roller = hardwareMap.get(DcMotor.class, "roll");
         clicker = hardwareMap.get(Servo.class, "clicker"); //the motor for the "gate"
         colors = hardwareMap.get(NormalizedRGBA.class, "test_color");
         // To drive forward, most robots need the motor on one side to be reversed, because the axles point in opposite directions.
@@ -108,6 +111,7 @@ public class Roboteleop15 extends LinearOpMode {
         rightDrive.setDirection(DcMotor.Direction.FORWARD);
         flywheel.setDirection(DcMotor.Direction.FORWARD);
         intake.setDirection(DcMotor.Direction.FORWARD);
+        roller.setDirection(DcMotor.Direction.FORWARD);
         clicker.setDirection(Servo.Direction.FORWARD);
         // Wait for the game to start (driver presses START)
         waitForStart();
@@ -172,20 +176,16 @@ public class Roboteleop15 extends LinearOpMode {
             rollerPower = 5.0;
 
             //Intake
+            //Rollers
             if (gamepad1.rightBumperWasPressed()) {
                 intake.setPower(intakePower);
+                roller.setPower(rollerPower);
             }
             if (gamepad1.rightBumperWasReleased()) {
                 intake.setPower(0);
+                roller.setPower(0);
             }
 
-            //Rollers
-            if (gamepad1.leftBumperWasPressed()) {
-                intake.setPower(rollerPower);
-            }
-            if (gamepad1.leftBumperWasReleased()) {
-                intake.setPower(0);
-            }
 
             // Tank Mode uses one stick to control each wheel.
             // - This requires no math, but it is hard to drive forward slowly and keep straight.
