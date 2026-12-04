@@ -27,7 +27,6 @@ public class Move extends LinearOpMode {
     //put motors inbetween here
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-
     private final Pose start = poseFactory.of(88, 130, 90);
     private final Pose shootAfterThis = poseFactory.of(88, 108, -90);
     private final Pose point2 = poseFactory.of(88, 130, 90);
