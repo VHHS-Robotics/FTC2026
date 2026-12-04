@@ -18,12 +18,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
-//i just learned this stuff so do your own research and fix any errors
-//i am goated
-//i hate that you don't know slang
-//i know you are a chud
-//i hate skibidi toilet
-//i know that antony LOVES skibidi toilet
+
 @Autonomous(name = "RobotAuto", group = "Autonomous")
 public class RobotAutoRobotAutoNoMi extends LinearOpMode {
 
