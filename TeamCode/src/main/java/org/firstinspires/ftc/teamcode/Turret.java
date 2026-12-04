@@ -11,6 +11,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.NormalizedRGBA;
 import com.qualcomm.robotcore.hardware.OpticalDistanceSensor;
 import com.qualcomm.robotcore.util.ElapsedTime;
+import com.qualcomm.robotcore.util.Range;
 /*import com.pedropathing.follower.Follower;
 import com.pedropathing.paths.Path;
 */
@@ -18,8 +19,10 @@ import org.firstinspires.ftc.robotcore.external.JavaUtil;
 
 
 @Autonomous(name = "BioBuzz_30Sec_Auton", group = "Autonomous")
+
 public class Turret extends LinearOpMode {
     //the garyibles (😂)
+    // As of writing this i have been told to check this code like the 6th time already
     private DcMotor flywheel;
     private final double GRAVITY = 9.80; //the gravity of EARTH specifically
     private double hiveheight = 0.0;
@@ -46,19 +49,22 @@ public class Turret extends LinearOpMode {
     and have it go into the hive
     */
     public double GetTheSpeedWeNeed() {
+        if (horizontaldistancetohive <= 0){
+            System.out.print("We are too close to the hive! \n The horizontal distance to the hive is" + horizontaldistancetohive); //idek how to print
+            return 0.0;
+        }
         double numerator = this.GRAVITY * Math.pow(horizontaldistancetohive,2); //calcs the numerator
         double cdelta = (2 * Math.cos(turretAngleRad));
         double tdelta = Math.tan(turretAngleRad);
-        double denominator = cdelta * (horizontaldistancetohive * tdelta * this.hiveheight); //calcs denom
+        double denominator = cdelta * (horizontaldistancetohive * tdelta - this.hiveheight); //calcs denom
         return Math.sqrt(numerator/denominator);
-        //temp comment to updat
     }
     public void setflywheel(){
         double requiredVelocity = GetTheSpeedWeNeed();
         //THIS IS PLACEHOLDER OR SOMETHING
         final double MAX_VELOCITY = 15.0; // Max velocity the turret can output in m/s, please replace with actual number sometime!!! ‼️⚠️
         double motorPower = requiredVelocity / MAX_VELOCITY;
-        flywheel.setPower(motorPower);
+        flywheel.setPower(Range.clip(motorPower,0,1));
     }
     private ColorSensor goblinwithred_sensor;
     double hue;
