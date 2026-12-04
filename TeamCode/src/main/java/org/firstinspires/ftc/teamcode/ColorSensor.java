@@ -1,10 +1,14 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.NormalizedColorSensor;
 import com.qualcomm.robotcore.hardware.NormalizedRGBA;
 import com.qualcomm.robotcore.hardware.OpticalDistanceSensor;
 import com.qualcomm.robotcore.util.ElapsedTime;
+import org.firstinspires.ftc.robotcore.external.JavaUtil;
 
-public class ColorSensor {
+public class ColorSensor extends LinearOpMode {
     private static final int PIPELINE_APRILTAG = 0; // Configured AprilTag pipeline
     private static final int PIPELINE_POLLEN = 1;   // Sample/Pollen tracking pipeline
 
@@ -24,18 +28,23 @@ public class ColorSensor {
         DONE
     }
 
-    private Turret.AutonState currentState = Turret.AutonState.DRIVE_TO_SUBMERSIBLE;
+    private AutonState currentState = AutonState.DRIVE_TO_SUBMERSIBLE;
     private ElapsedTime stateTimer = new ElapsedTime();
     private ElapsedTime totalAutonTimer = new ElapsedTime();
 
+    private NormalizedColorSensor goblinwithred_sensor; //need to make the sensor variable
+
     @Override
     public void runOpMode() throws InterruptedException {
-        goblinwithred_sensor = hardwareMap.get(ColorSensor.class, "goblinwithred_sensor");
+        goblinwithred_sensor = hardwareMap.get(NormalizedColorSensor.class, "goblinwithred_sensor");
+
+        waitForStart(); //needs to be called before the while loop below
+
         while (opModeIsActive()) {
             telemetry.addData("Light Detected", ((OpticalDistanceSensor) goblinwithred_sensor).getLightDetected());
-            hue = JavaUtil.colorToHue(colors.toColor());
+            float hue = JavaUtil.colorToHue(colors.toColor());
 
-            NormalizedRGBA colors = getNormalizedColors();
+            NormalizedRGBA colors = goblinwithred_sensor.getNormalizedColors();
             telemetry.update();
             telemetry.addData("Red", "%.3f", colors.red);
             telemetry.addData("Green", "%.3f", colors.green);
