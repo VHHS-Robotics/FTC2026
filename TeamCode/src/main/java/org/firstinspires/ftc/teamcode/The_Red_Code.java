@@ -17,7 +17,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "AutoPath", group = "Autonomous")
+@Autonomous(name = "The Red Code", group = "Autonomous")
 public class The_Red_Code extends LinearOpMode {
 
     private Follower follower;

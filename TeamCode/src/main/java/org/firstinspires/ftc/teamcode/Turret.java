@@ -18,7 +18,7 @@ import com.pedropathing.paths.Path;
 import org.firstinspires.ftc.robotcore.external.JavaUtil;
 
 
-@Autonomous(name = "BioBuzz_30Sec_Auton", group = "Autonomous")
+@Autonomous(name = "Turret", group = "Autonomous")
 
 public class Turret extends LinearOpMode {
     //the garyibles (😂)

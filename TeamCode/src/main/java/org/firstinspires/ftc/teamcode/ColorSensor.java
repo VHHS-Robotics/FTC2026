@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.NormalizedColorSensor;
@@ -7,7 +9,8 @@ import com.qualcomm.robotcore.hardware.NormalizedRGBA;
 import com.qualcomm.robotcore.hardware.OpticalDistanceSensor;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.robotcore.external.JavaUtil;
-
+@Autonomous(name = "ColorSensor")
+@Disabled //doesn't show up on controller
 public class ColorSensor extends LinearOpMode {
     private static final int PIPELINE_APRILTAG = 0; // Configured AprilTag pipeline
     private static final int PIPELINE_POLLEN = 1;   // Sample/Pollen tracking pipeline

@@ -19,7 +19,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 //i just learned this stuff so do your own research and fix any errors
-@Autonomous(name = "move", group = "Autonomous")
+@Autonomous(name = "Move", group = "Autonomous")
 public class Move extends LinearOpMode {
 
     private Follower follower;

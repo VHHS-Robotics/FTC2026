@@ -19,7 +19,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "RobotAuto", group = "Autonomous")
+@Autonomous(name = "RobotAutoRobotAutoNoMi", group = "Autonomous")
 public class RobotAutoRobotAutoNoMi extends LinearOpMode {
 
     private Follower follower;

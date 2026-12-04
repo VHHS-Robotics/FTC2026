@@ -73,8 +73,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.JavaUtil;
 import org.firstinspires.ftc.teamcode.Turret;
-@TeleOp(name="Basic: Linear OpMode", group="TeleOp")
-
+@TeleOp(name="Roboteleop15", group="TeleOp")
 public class Roboteleop15 extends LinearOpMode {
 
     // Declare OpMode members.
@@ -83,7 +82,7 @@ public class Roboteleop15 extends LinearOpMode {
     private DcMotor rightDrive;
     private DcMotor flywheel;
     private DcMotor intake;
-    private NormalizedRGBA colors;
+    private NormalizedColorSensor colorSensor;
 
     private DcMotor roller;
     //private DcMotor turretMotor; //Motor that turns the turret
@@ -99,11 +98,11 @@ public class Roboteleop15 extends LinearOpMode {
         // step (using the FTC Robot Controller app on the phone).
         leftDrive = hardwareMap.get(DcMotor.class, "left_drive");
         rightDrive = hardwareMap.get(DcMotor.class, "right_drive");
-        flywheel = hardwareMap.get(DcMotor.class, "launcher");
-        intake = hardwareMap.get(DcMotor.class, "in");
-        roller = hardwareMap.get(DcMotor.class, "roll");
+        flywheel = hardwareMap.get(DcMotor.class, "flywheel");
+        intake = hardwareMap.get(DcMotor.class, "intake");
+        roller = hardwareMap.get(DcMotor.class, "roller");
         clicker = hardwareMap.get(Servo.class, "clicker"); //the motor for the "gate"
-        colors = hardwareMap.get(NormalizedRGBA.class, "test_color");
+        colorSensor = hardwareMap.get(NormalizedColorSensor.class, "colorSensor");
         // To drive forward, most robots need the motor on one side to be reversed, because the axles point in opposite directions.
         // Pushing the left stick forward MUST make robot go forward. So adjust these two lines based on your first test drive.
         // Note: The settings here assume direct drive on left and right wheels.  Gear Reduction or 90 Deg drives may require direction flips
@@ -118,13 +117,13 @@ public class Roboteleop15 extends LinearOpMode {
         runtime.reset();
         double hue;
 
-        hue = JavaUtil.colorToHue(colors.toColor());
+
         // run until the end of the match (driver presses STOP)
         while (opModeIsActive()) {
-            NormalizedColorSensor test_color = null;
-            telemetry.addData("Light Detected", ((OpticalDistanceSensor) test_color).getLightDetected());
+            telemetry.addData("Light Detected", ((OpticalDistanceSensor) colorSensor).getLightDetected());
 
-            colors = test_color.getNormalizedColors();
+            NormalizedRGBA colors = colorSensor.getNormalizedColors();
+            hue = JavaUtil.colorToHue(colors.toColor());
 
             String color = "value";
 
