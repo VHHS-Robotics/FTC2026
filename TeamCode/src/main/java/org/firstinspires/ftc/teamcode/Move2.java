@@ -1,5 +1,4 @@
 package org.firstinspires.ftc.teamcode;
-
 import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
 
@@ -35,7 +34,7 @@ public class Move2 extends LinearOpMode {
     private final Pose point2Control5 = poseFactory.of(87.9421, 117.523, 0);
     private final Pose point3 = poseFactory.of(130, 25, -90);
     private final Pose point4 = poseFactory.of(85, 25, 180);
-    private final Pose point5 = poseFactory.of(85, 25, 90);
+    private final Pose shoot2 = poseFactory.of(85, 25, 90);
     private final Pose point6 = poseFactory.of(85, 25, 25.8371);
     private final Pose point6Control1 = poseFactory.of(77.6622, 39.0472, 0);
     private final Pose point6Control2 = poseFactory.of(65.7776, 16.6524, 0);
@@ -53,7 +52,7 @@ public class Move2 extends LinearOpMode {
                 follow(follower, path2()),
                 follow(follower, path3()),
                 follow(follower, path4()),
-                follow(follower, path5()),
+                follow(follower, shoot2()),
                 follow(follower, path6()),
                 follow(follower, path7())
         );
@@ -102,12 +101,12 @@ public class Move2 extends LinearOpMode {
         return Paths.line(point3, point4).tangent();
     }
 
-    public Path path5() {
-        return Paths.line(point4, point5).constant(point5);
+    public Path shoot2() {
+        return Paths.line(point4, shoot2).constant(shoot2);
     }
 
     public Path path6() {
-        return Paths.curve(point5, point6Control1, point6Control2, point6Control3, point6Control4, point6Control5, point6Control6, point6Control7, point6).tangent();
+        return Paths.curve(shoot2, point6Control1, point6Control2, point6Control3, point6Control4, point6Control5, point6Control6, point6Control7, point6).tangent();
     }
 
     public Path path7() {
