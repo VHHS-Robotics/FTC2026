@@ -32,8 +32,42 @@ public class RobotAutoRobotAutoNoMi extends LinearOpMode {
     //put motors inbetween here
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(87.9569, 130, -90);
+    private final Pose start = poseFactory.of(88, 130, 90);
     private final Pose shootAfterThis = poseFactory.of(88, 108, -90);
+    private final Pose point2 = poseFactory.of(88, 130, 90);
+    private final Pose point3 = poseFactory.of(130, 130, 0);
+    private final Pose point4 = poseFactory.of(130, 20, -90);
+    private final Pose point5 = poseFactory.of(85, 20, 180);
+    private final Pose point6 = poseFactory.of(85, 25, 90);
+    private final Pose point7 = poseFactory.of(130, 25, 180);
+
+    public Path shootAfterThis() {
+        return Paths.line(start, shootAfterThis).tangent();
+    }
+
+    public Path path2() {
+        return Paths.line(shootAfterThis, point2).tangent();
+    }
+
+    public Path path3() {
+        return Paths.line(point2, point3).tangent();
+    }
+
+    public Path path4() {
+        return Paths.line(point3, point4).tangent();
+    }
+
+    public Path path5() {
+        return Paths.line(point4, point5).tangent();
+    }
+
+    public Path path6() {
+        return Paths.line(point5, point6).tangent();
+    }
+
+    public Path path7() {
+        return Paths.line(point6, point7).reverseTangent();
+    }
 
     //??? setPowerTo(5)
     // Autonomous routine
@@ -41,13 +75,18 @@ public class RobotAutoRobotAutoNoMi extends LinearOpMode {
     public Command autoRoutine() {
         return sequential(
 
-                follow(follower, shootAfterThis()),
+                follow(follower, shootAfterThis),
                 instant(() -> flywheel.setPower(1800))
                 //put second path here
 
 
         );
     }
+
+    private Command follow(Follower follower, Pose shootAfterThis) {
+        return null;
+    }
+
 
     @Override
     public void runOpMode() {
@@ -79,8 +118,5 @@ public class RobotAutoRobotAutoNoMi extends LinearOpMode {
         }
     }
 
-    public Path shootAfterThis() {
-        return Paths.line(start, shootAfterThis).tangent();
-    }
 }
 
