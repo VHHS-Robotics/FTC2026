@@ -110,7 +110,7 @@ public class Roboteleop15 extends LinearOpMode {
         rightDrive.setDirection(DcMotor.Direction.FORWARD);
         flywheel.setDirection(DcMotor.Direction.FORWARD);
         intake.setDirection(DcMotor.Direction.FORWARD);
-        roller.setDirection(DcMotor.Direction.FORWARD);
+        roller.setDirection(DcMotor.Direction.REVERSE);
         clicker.setDirection(Servo.Direction.FORWARD);
         // Wait for the game to start (driver presses START)
         waitForStart();
@@ -171,8 +171,8 @@ public class Roboteleop15 extends LinearOpMode {
             leftPower = Range.clip(drive + turn, -1.0, 1.0);
             rightPower = Range.clip(drive - turn, -1.0, 1.0);
             flywheelPower = gamepad1.right_trigger;
-            intakePower = 5.0;
-            rollerPower = 5.0;
+            intakePower = 0.5;
+            rollerPower = 0.5;
 
             //Intake
             //Rollers
