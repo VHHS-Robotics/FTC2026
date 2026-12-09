@@ -14,13 +14,22 @@ import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.NormalizedColorSensor;
+import com.qualcomm.robotcore.hardware.NormalizedRGBA;
+import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
-
 @Autonomous(name = "Move2", group = "Autonomous")
 public class Move2 extends LinearOpMode {
 
     private Follower follower;
+
+    private DcMotor flywheel;
+
+    private NormalizedColorSensor goblinwithred_sensor;
+
+    private Servo roboClicker;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
@@ -49,6 +58,7 @@ public class Move2 extends LinearOpMode {
     public Command autoRoutine() {
         return sequential(
                 follow(follower, shootAfterThis()),
+
                 follow(follower, path2()),
                 follow(follower, path3()),
                 follow(follower, path4()),
@@ -75,13 +85,15 @@ public class Move2 extends LinearOpMode {
             telemetry.addData("x", follower.pose().x());
             telemetry.addData("y", follower.pose().y());
             telemetry.addData("heading", follower.pose().heading());
+            NormalizedColorSensor goblinwithred_sensor = hardwareMap.get(NormalizedColorSensor.class, "goblinwithred_sensor");
+            goblinwithred_sensor.setGain(2.0f);
 
+            roboClicker = hardwareMap.get(Servo.class, "roboClicker");
+            flywheel = hardwareMap.get(DcMotor.class, "flywheel");
             if (follower.currentPath() != null) {
                 telemetry.addData("Current path distance remaining", follower.distanceToEndpoint());
                 telemetry.addData("Path number", follower.pathIndex());
             }
-
-            telemetry.update();
         }
     }
 
@@ -112,4 +124,20 @@ public class Move2 extends LinearOpMode {
     public Path path7() {
         return Paths.line(point6, point7).reverseTangent();
     }
+
+    private void adjustClickerForSize() {
+        NormalizedRGBA colors = goblinwithred_sensor.getNormalizedColors();
+
+        if (colors.alpha > 0.60f) {
+            roboClicker.setPosition(0.80);
+        } else if (colors.alpha > 0.25f) {
+            roboClicker.setPosition(0.5);
+        } else {
+            roboClicker.setPosition(0.2);
+        }
+        telemetry.addData("Detected Alpha (Size)", colors.alpha);
+        telemetry.addData("Clicker Pos", roboClicker.getPosition());
+        telemetry.update();
+    }
 }
+
