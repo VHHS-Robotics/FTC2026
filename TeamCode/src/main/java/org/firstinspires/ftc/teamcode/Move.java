@@ -20,7 +20,6 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous(name = "AutoPath", group = "Autonomous")
 public class Move extends LinearOpMode {
-
     private Follower follower;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
