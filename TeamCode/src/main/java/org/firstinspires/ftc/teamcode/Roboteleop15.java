@@ -30,6 +30,8 @@ package org.firstinspires.ftc.teamcode;
  */
 
 
+import android.graphics.Color;
+
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -117,7 +119,16 @@ public class Roboteleop15 extends LinearOpMode {
         runtime.reset();
         double hue;
 
+        public enum DetectedColor{
+            Red,
+            Blue,
+            yellow,
+            Unkown
+        }
 
+        public DetectedColor getDetectedColor(){
+            NormalizedRGBA colors = colorSensor.getNormalizedColors();
+        }
         // run until the end of the match (driver presses STOP)
         while (opModeIsActive()) {
             telemetry.addData("Light Detected", ((OpticalDistanceSensor) colorSensor).getLightDetected());
@@ -149,6 +160,9 @@ public class Roboteleop15 extends LinearOpMode {
                 telemetry.addData("Color", "Red");
                 color = "Red";
             }
+
+            telemetry.addData("Hue", hue);
+            telemetry.addData("Color", color);
             // Set up a variable for each drive wheel to save power level for telemetry
             double leftPower;
             double rightPower;
@@ -160,6 +174,8 @@ public class Roboteleop15 extends LinearOpMode {
                 clicker.setPosition(0.25);
             } else if (color.equals("Yellow")){
                 clicker.setPosition(0);
+            } else{
+                clicker.setPosition(0.5);
             }
             // Choose to drive using either Tank Mode, or POV Mode
             // Comment out the method that's not used.  The default below is POV.
