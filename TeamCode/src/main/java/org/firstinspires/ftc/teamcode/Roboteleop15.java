@@ -90,6 +90,8 @@ public class Roboteleop15 extends LinearOpMode {
     //private DcMotor turretMotor; //Motor that turns the turret
     private Servo clicker;
 
+    private double hue;
+
     @Override
     public void runOpMode() {
         telemetry.addData("Status", "Initialized");
@@ -112,23 +114,15 @@ public class Roboteleop15 extends LinearOpMode {
         rightDrive.setDirection(DcMotor.Direction.FORWARD);
         flywheel.setDirection(DcMotor.Direction.FORWARD);
         intake.setDirection(DcMotor.Direction.FORWARD);
-        roller.setDirection(DcMotor.Direction.REVERSE);
+        roller.setDirection(DcMotor.Direction.FORWARD);
         clicker.setDirection(Servo.Direction.FORWARD);
         // Wait for the game to start (driver presses START)
         waitForStart();
+
+
         runtime.reset();
-        double hue;
-
-        public enum DetectedColor{
-            Red,
-            Blue,
-            yellow,
-            Unkown
-        }
-
-        public DetectedColor getDetectedColor(){
-            NormalizedRGBA colors = colorSensor.getNormalizedColors();
-        }
+        
+        
         // run until the end of the match (driver presses STOP)
         while (opModeIsActive()) {
             telemetry.addData("Light Detected", ((OpticalDistanceSensor) colorSensor).getLightDetected());
@@ -186,7 +180,9 @@ public class Roboteleop15 extends LinearOpMode {
             double turn = gamepad1.right_stick_x;
             leftPower = Range.clip(drive + turn, -1.0, 1.0);
             rightPower = Range.clip(drive - turn, -1.0, 1.0);
+
             flywheelPower = gamepad1.right_trigger;
+
             intakePower = 0.5;
             rollerPower = 0.5;
 
