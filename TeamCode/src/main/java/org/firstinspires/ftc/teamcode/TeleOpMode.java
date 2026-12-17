@@ -30,22 +30,15 @@ package org.firstinspires.ftc.teamcode;
  */
 
 
-import android.graphics.Color;
-
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.NormalizedColorSensor;
 import com.qualcomm.robotcore.hardware.NormalizedRGBA;
 import com.qualcomm.robotcore.hardware.OpticalDistanceSensor;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.Range;
-import com.qualcomm.hardware.limelightvision.Limelight3A;
-import com.qualcomm.hardware.limelightvision.LLResult;
-import com.qualcomm.hardware.limelightvision.LLResultTypes;
 
 import org.firstinspires.ftc.robotcore.external.JavaUtil;
 /*
@@ -60,23 +53,9 @@ import org.firstinspires.ftc.robotcore.external.JavaUtil;
  * Use Android Studio to Copy this Class, and Paste it into your team's code folder with a new name.
  * Remove or comment out the @Disabled line to add this OpMode to the Driver Station OpMode list
  */
-import com.qualcomm.hardware.limelightvision.LLResult;
-import com.qualcomm.hardware.limelightvision.LLResultTypes;
-import com.qualcomm.hardware.limelightvision.Limelight3A;
-import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.hardware.DcMotor;
 
-import com.qualcomm.robotcore.hardware.DigitalChannel;
-import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.qualcomm.robotcore.hardware.NormalizedRGBA;
-import com.qualcomm.robotcore.hardware.OpticalDistanceSensor;
-import com.qualcomm.robotcore.util.ElapsedTime;
-
-import org.firstinspires.ftc.robotcore.external.JavaUtil;
-import org.firstinspires.ftc.teamcode.Turret;
-@TeleOp(name="Roboteleop15", group="TeleOp")
-public class Roboteleop15 extends LinearOpMode {
+@TeleOp(name="TeleOp", group="TeleOp")
+public class TeleOpMode extends LinearOpMode {
 
     // Declare OpMode members.
     private final ElapsedTime runtime = new ElapsedTime();
@@ -85,12 +64,12 @@ public class Roboteleop15 extends LinearOpMode {
     private DcMotor flywheel;
     private DcMotor intake;
     private NormalizedColorSensor colorSensor;
-
     private DcMotor roller;
+    private DcMotor TurretMotor;
     //private DcMotor turretMotor; //Motor that turns the turret
     private Servo clicker;
-
     private double hue;
+    boolean autoSwitch = false;
 
     @Override
     public void runOpMode() {
@@ -116,13 +95,10 @@ public class Roboteleop15 extends LinearOpMode {
         intake.setDirection(DcMotor.Direction.FORWARD);
         roller.setDirection(DcMotor.Direction.FORWARD);
         clicker.setDirection(Servo.Direction.FORWARD);
+
         // Wait for the game to start (driver presses START)
         waitForStart();
 
-
-        runtime.reset();
-        
-        
         // run until the end of the match (driver presses STOP)
         while (opModeIsActive()) {
             telemetry.addData("Light Detected", ((OpticalDistanceSensor) colorSensor).getLightDetected());
@@ -157,12 +133,14 @@ public class Roboteleop15 extends LinearOpMode {
 
             telemetry.addData("Hue", hue);
             telemetry.addData("Color", color);
+
             // Set up a variable for each drive wheel to save power level for telemetry
             double leftPower;
             double rightPower;
             double flywheelPower;
             double intakePower;
             double rollerPower;
+
             if (color.equals( "Red") || color.equals( "Blue")) {
                 //Set clicker power to 1 for untell not seeing red/blue.
                 clicker.setPosition(0.25);
@@ -171,46 +149,31 @@ public class Roboteleop15 extends LinearOpMode {
             } else{
                 clicker.setPosition(0.5);
             }
-            // Choose to drive using either Tank Mode, or POV Mode
-            // Comment out the method that's not used.  The default below is POV.
-            //GG's man GG's.
-            // POV Mode uses left stick to go forward, and right stick to turn.
-            // - This uses basic math to combine motions and is easier to drive straight.
+
             double drive = -gamepad1.left_stick_y;
             double turn = gamepad1.right_stick_x;
             leftPower = Range.clip(drive + turn, -1.0, 1.0);
             rightPower = Range.clip(drive - turn, -1.0, 1.0);
-
             flywheelPower = gamepad1.right_trigger;
 
-            intakePower = 0.5;
-            rollerPower = 0.5;
-
-            //Intake
-            //Rollers
-            if (gamepad1.rightBumperWasPressed()) {
-                intake.setPower(intakePower);
-                roller.setPower(rollerPower);
+            if(gamepad1.bWasPressed()) {
+                autoSwitch = !autoSwitch;
             }
-            if (gamepad1.rightBumperWasReleased()) {
-                intake.setPower(0);
-                roller.setPower(0);
+            if(autoSwitch) {
+                intakePower = gamepad1.left_trigger;
+                rollerPower = gamepad1.left_trigger;
+            }else {
+                intakePower = 0;
+                rollerPower = 0;
             }
-
-
-            // Tank Mode uses one stick to control each wheel.
-            // - This requires no math, but it is hard to drive forward slowly and keep straight.
-            // leftPower  = -gamepad1.left_stick_y ;
-            // rightPower = -gamepad1.right_stick_y ;
 
             // Send calculated power to wheels
             leftDrive.setPower(leftPower);
             rightDrive.setPower(rightPower);
-            // Fly wheel
             flywheel.setPower(flywheelPower);
+
             // Show the elapsed game time and wheel power.
-            telemetry.addData("Status", "Run Time: " + runtime.toString());
-            telemetry.addData("Motors", "left (%.2f), right (%.2f)", leftPower, rightPower);
+            telemetry.addData("Motors", "left (%.2f), right (%.2f), flywheel (%.2f)", leftPower, rightPower, flywheelPower);
             telemetry.update();
         }
     }

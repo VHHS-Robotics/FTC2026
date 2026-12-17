@@ -1,6 +1,5 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.autonomous;
 
-import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
 
 import com.pedropathing.api.PoseFactory;
@@ -10,7 +9,6 @@ import com.pedropathing.paths.Path;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
-import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -18,9 +16,8 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "AutoPath", group = "Autonomous")
-public class flour extends LinearOpMode {
-
+@Autonomous(name = "ndTeleyCode", group = "Autonomous")
+public class ndTeleyCode extends LinearOpMode {
     private Follower follower;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
@@ -30,14 +27,14 @@ public class flour extends LinearOpMode {
     private final Pose gointotheshootingposition = poseFactory.of(85, 110, 180);
     private final Pose turnintoshootingpositionStart = poseFactory.of(85, 110, 270);
     private final Pose turnintoshootingposition = poseFactory.of(85, 110, 270);
-    private final Pose collectmove = poseFactory.of(130, 110, -55.8796);
+    private final Pose collectmove = poseFactory.of(120, 110, -93.4422);
     private final Pose collectmoveControl1 = poseFactory.of(99.5288, 124.1511, 0);
     private final Pose collectmoveControl2 = poseFactory.of(63.9541, 116.0899, 0);
     private final Pose collectmoveControl3 = poseFactory.of(67.7231, 93.7127, 0);
     private final Pose collectmoveControl4 = poseFactory.of(93.6151, 103.7035, 0);
     private final Pose collectmoveControl5 = poseFactory.of(105.6466, 119.1597, 0);
     private final Pose collectmoveControl6 = poseFactory.of(120.8154, 123.5553, 0);
-    private final Pose backacross = poseFactory.of(130, 25, -90);
+    private final Pose backacross = poseFactory.of(120, 25, -90);
     private final Pose gotoposition2 = poseFactory.of(85, 25, 180);
     private final Pose angling2Start = poseFactory.of(85, 25, 90);
     private final Pose angling2 = poseFactory.of(85, 25, 90);
