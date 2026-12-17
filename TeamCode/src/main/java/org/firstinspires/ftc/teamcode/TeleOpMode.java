@@ -33,6 +33,7 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.NormalizedColorSensor;
 import com.qualcomm.robotcore.hardware.NormalizedRGBA;
 import com.qualcomm.robotcore.hardware.OpticalDistanceSensor;
@@ -93,7 +94,7 @@ public class TeleOpMode extends LinearOpMode {
         rightDrive.setDirection(DcMotor.Direction.FORWARD);
         flywheel.setDirection(DcMotor.Direction.FORWARD);
         intake.setDirection(DcMotor.Direction.FORWARD);
-        roller.setDirection(DcMotor.Direction.FORWARD);
+        roller.setDirection(DcMotor.Direction.REVERSE);
         clicker.setDirection(Servo.Direction.FORWARD);
 
         // Wait for the game to start (driver presses START)
@@ -101,35 +102,40 @@ public class TeleOpMode extends LinearOpMode {
 
         // run until the end of the match (driver presses STOP)
         while (opModeIsActive()) {
-            telemetry.addData("Light Detected", ((OpticalDistanceSensor) colorSensor).getLightDetected());
+            double lightAmount = ((OpticalDistanceSensor) colorSensor).getLightDetected();
+            telemetry.addData("Light Detected", lightAmount);
 
             NormalizedRGBA colors = colorSensor.getNormalizedColors();
             hue = JavaUtil.colorToHue(colors.toColor());
 
             String color = "value";
 
-            if (hue < 30) {
-                color = "Red";
-                telemetry.addData("Color", "Red");
-            } else if (hue < 60) {
-                telemetry.addData("Color", "Orange");
-                color = "Orange";
-            } else if (hue < 90) {
-                telemetry.addData("Color", "Yellow");
-                color = "Yellow";
-            } else if (hue < 150) {
-                telemetry.addData("Color", "Green");
-                color = "Green";
-            } else if (hue < 225) {
-                telemetry.addData("Color", "Blue");
-                color = "Blue";
-            } else if (hue < 350) {
-                telemetry.addData("Color", "Purple");
-                color = "Purple";
-            } else {
-                telemetry.addData("Color", "Red");
-                color = "Red";
+            if(lightAmount >= 0.1){
+                if (hue < 35) {
+                    color = "Red";
+                    telemetry.addData("Color", "Red");
+                } else if (hue < 60) {
+                    telemetry.addData("Color", "Orange");
+                    color = "Orange";
+                } else if (hue < 125) {
+                    telemetry.addData("Color", "Yellow");
+                    color = "Yellow";
+                } else if (hue < 150) {
+                    telemetry.addData("Color", "Green");
+                    color = "Green";
+                } else if (hue < 250) {
+                    telemetry.addData("Color", "Blue");
+                    color = "Blue";
+                } else if (hue < 350) {
+                    telemetry.addData("Color", "Purple");
+                    color = "Purple";
+                }
+            }else{
+                telemetry.addData("Color", "Unknown");
+                color = "Unknown";
             }
+
+
 
             telemetry.addData("Hue", hue);
             telemetry.addData("Color", color);
@@ -156,24 +162,19 @@ public class TeleOpMode extends LinearOpMode {
             rightPower = Range.clip(drive - turn, -1.0, 1.0);
             flywheelPower = gamepad1.right_trigger;
 
-            if(gamepad1.bWasPressed()) {
-                autoSwitch = !autoSwitch;
-            }
-            if(autoSwitch) {
-                intakePower = gamepad1.left_trigger;
-                rollerPower = gamepad1.left_trigger;
-            }else {
-                intakePower = 0;
-                rollerPower = 0;
-            }
+            intakePower = gamepad1.left_trigger;
+            rollerPower = gamepad1.left_trigger;
 
             // Send calculated power to wheels
             leftDrive.setPower(leftPower);
             rightDrive.setPower(rightPower);
             flywheel.setPower(flywheelPower);
+            intake.setPower(intakePower);
+            roller.setPower(rollerPower);
 
             // Show the elapsed game time and wheel power.
             telemetry.addData("Motors", "left (%.2f), right (%.2f), flywheel (%.2f)", leftPower, rightPower, flywheelPower);
+            telemetry.addData("autoSwitch",autoSwitch);
             telemetry.update();
         }
     }
