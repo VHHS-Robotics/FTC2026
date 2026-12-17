@@ -12,15 +12,15 @@ import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.sequential;
-import static com.pedropathing.ivy.pedro.PedroCommands.follow;
+
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "RobotAutoRobotAutoNoMi", group = "Autonomous")
-public class RobotAutoRobotAutoNoMi extends LinearOpMode {
+@Autonomous(name = "HiveUp", group = "Autonomous")
+public class HiveUp extends LinearOpMode {
 
     private Follower follower;
     private DcMotor flywheel;
