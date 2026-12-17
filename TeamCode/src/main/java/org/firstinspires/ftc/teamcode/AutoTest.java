@@ -15,6 +15,7 @@ import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.hardware.DcMotor;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
@@ -22,6 +23,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 public class AutoTest extends LinearOpMode {
 
     private Follower follower;
+
 
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
